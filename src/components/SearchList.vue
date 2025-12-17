@@ -4,6 +4,7 @@
           <tr>
             <th v-for="item in props.gridColumns" :key="item"
             @click="changeSortMethods(item)">{{ item }}{{ isSortNameReverse?"▲":"▼" }}
+            <!-- 我终于明白了，使用key啊，这样就能特殊化了！！！！！！！！！！！！ -->
           </th>
           </tr>
       </thead>
@@ -20,7 +21,6 @@
     import {ref} from "vue"
     const props=defineProps({
       isSortNameReverse:Boolean,
-      isSortPowerBigToLittle:Boolean,
       gridColumns:Array,
       gridData:Array,
       // filterKey:String
@@ -41,6 +41,8 @@
       }
       else{
         console.log("power");
+        gridData.value=gridData.value.reverse()//翻转
+        isSortNameReverse.value=!isSortNameReverse.value
       }
     }
 </script>

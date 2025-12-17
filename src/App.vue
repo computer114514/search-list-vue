@@ -5,7 +5,7 @@
     <input name="search" placeholder="search">
   </form>
   <SearchList :gridColumns="gridColumns" :gridData="gridData"
-   :isSortNameReverse="isSortNameReverse" :isSortPowerBigToLittle="isSortPowerBigToLittle"></SearchList>
+   :isSortNameReverse="isSortNameReverse"></SearchList>
 </template>
 
 <script setup>
@@ -19,7 +19,7 @@
   { name: 'Jet Li', power: 8000 }
 ]
 const isSortNameReverse=ref(false)
-const isSortPowerBigToLittle=ref(false)
+// const isSortPowerBigToLittle=ref(false)
 
 </script>
 
